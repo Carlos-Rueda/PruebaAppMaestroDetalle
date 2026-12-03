@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppUTNSQLITE001.Maestro"
+             Title="Maestro">
+    <VerticalStackLayout>
+        <Label 
+            Text="PAGINA MAESTRO"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+        
+        <Label Text="Id" />
+        <Entry x:Name="IdEntry" Placeholder="Ingrese el Id del producto" Keyboard="Numeric" />
+
+        <Label Text="Clasificacion" />
+        <Entry x:Name="ClasificacionEntry" Placeholder="Ingrese la clasificacion del producto" />
+        
+        <Label Text="Observaciones" />
+        <Entry x:Name="ObservacionesEntry" Placeholder="Ingrese las observaciones del producto" />
+
+        <Button x:Name="cmdLeer" Text="Leer Clasificacion y lista Productos" Clicked="cmdLeerPorClasificacion_Clicked" />
+        <Button x:Name="cmdCrear" Text="Crear Clasificacion" Clicked="cmdCrear_Clicked" />
+        <Button x:Name="cmdActualizar" Text="Actualizar Clasificacion" Clicked="cmdActualizar_Clicked" />
+        <Button x:Name="cmdBorrar" Text="Borrar Clasificacion" Clicked="cmdBorrar_Clicked" />
+
+        <CollectionView
+            x:Name="ProductosCollectionView"
+            SelectionMode="Single"
+            SelectionChanged="ProductosCollectionView_SelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Label Text="{Binding Nombre}" />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        
+        <Button x:Name="cmdNuevoProducto" Text="Nuevo Producto" Clicked="cmdNuevoProducto_Clicked" />
+    </VerticalStackLayout>
+</ContentPage>

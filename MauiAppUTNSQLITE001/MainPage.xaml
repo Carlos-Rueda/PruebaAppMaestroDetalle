@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppUTNSQLITE001.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+           
+            <Label
+                Text="Bienvenido a la App de Productos"
+                SemanticProperties.HeadingLevel="Level1"
+                FontSize="32"
+                HorizontalOptions="Center" />
+
+            <Label Text="Id" />
+            <Entry x:Name="IdEntry" Placeholder="Ingrese el Id del producto" Keyboard="Numeric" />
+            
+            <Label Text="Nombre" />
+            <Entry x:Name="NombreEntry" Placeholder="Ingrese el nombre del producto" />
+            
+            <Label Text="Descripcion" />
+            <Entry x:Name="DescripcionEntry" Placeholder="Ingrese la descripcion del producto" />
+            
+            <Label Text="Precio" />
+            <Entry x:Name="PrecioEntry" Placeholder="Ingrese el precio del producto" Keyboard="Numeric" />
+            
+            <Label Text="Stock" />
+            <Entry x:Name="StockEntry" Placeholder="Ingrese el stock del producto" Keyboard="Numeric" />
+            
+            <Label Text="IVA" />
+            <Entry x:Name="IVAEntry" Placeholder="Ingrese el IVA del producto" Keyboard="Numeric" />
+            
+            <Label Text="Clasificacion" />
+            <Entry x:Name="ClasificacionEntry" Placeholder="Ingrese la clasificacion del producto" />
+            
+            <Button x:Name="cmdCrear" Text="Insertar Producto" Clicked="cmdCrear_Clicked" />
+            <Button x:Name="cmdLeer" Text="Leer Producto" Clicked="cmdLeer_Clicked" />
+            <Button x:Name="cmdActualizar" Text="Actualizar Producto" Clicked="cmdActualizar_Clicked" />
+            <Button x:Name="cmdBorrar" Text="Borrar Producto" Clicked="cmdBorrar_Clicked" />
+            
+            <Button x:Name="cmdVolver" Text="Volver a la pagina de Clasificaciones" Clicked="cmdVolver_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
