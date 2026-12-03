@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:PruebaAppMaestroDetalle.Models"
+             x:Class="PruebaAppMaestroDetalle.Maestro"
+             Title="Expediciones (Maestro)">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="10"
+                             MaximumWidthRequest="460"
+                             MinimumWidthRequest="300"
+                             HorizontalOptions="Center">
+
+            <Label Text="Herbario Digital - Expediciones"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,0,0,8" />
+
+            <Label Text="ID" />
+            <Entry x:Name="txtId"
+                   Keyboard="Numeric" />
+
+            <Label Text="Título de la Ruta" />
+            <Entry x:Name="txtTituloRuta" />
+
+            <Label Text="Zona Ecológica" />
+            <Entry x:Name="txtZonaEcologica" />
+
+            <Label Text="Fecha" />
+            <Entry x:Name="txtFecha" />
+
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="10"
+                  RowSpacing="10"
+                  Margin="0,8,0,0">
+
+                <Button x:Name="cmdCrear"
+                        Grid.Row="0" Grid.Column="0"
+                        Text="Insertar Ruta"
+                        Clicked="cmdCrear_Clicked" />
+
+                <Button x:Name="cmdLeer"
+                        Grid.Row="0" Grid.Column="1"
+                        Text="Leer Ruta"
+                        Clicked="cmdLeer_Clicked" />
+
+                <Button x:Name="cmdActualizar"
+                        Grid.Row="1" Grid.Column="0"
+                        Text="Actualizar Ruta"
+                        Clicked="cmdActualizar_Clicked" />
+
+                <Button x:Name="cmdBorrar"
+                        Grid.Row="1" Grid.Column="1"
+                        Text="Borrar Ruta"
+                        Clicked="cmdBorrar_Clicked" />
+            </Grid>
+
+            <Label Text="Expediciones registradas (toca una para ver sus especímenes):"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,12,0,0" />
+
+            <CollectionView x:Name="ListaExpediciones"
+                            SelectionMode="Single"
+                            SelectionChanged="ListaExpediciones_SelectionChanged"
+                            HeightRequest="160">
+                <CollectionView.EmptyView>
+                    <Label Text="No hay expediciones registradas todavía."
+                           HorizontalOptions="Center"
+                           Margin="0,10" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Expedicion">
+                        <VerticalStackLayout Padding="8" Spacing="2">
+                            <Label Text="{Binding TituloRuta}"
+                                   FontAttributes="Bold"
+                                   FontSize="16" />
+                            <HorizontalStackLayout Spacing="12">
+                                <Label Text="{Binding Id, StringFormat='Id: {0}'}" FontSize="12" />
+                                <Label Text="{Binding ZonaEcologica, StringFormat='Zona: {0}'}" FontSize="12" />
+                                <Label Text="{Binding Fecha, StringFormat='Fecha: {0}'}" FontSize="12" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Especímenes de esta expedición (toca uno para editar):"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,10,0,0" />
+
+            <CollectionView x:Name="ListaEspecimenes"
+                            SelectionMode="Single"
+                            SelectionChanged="ListaEspecimenes_SelectionChanged"
+                            HeightRequest="180">
+                <CollectionView.EmptyView>
+                    <Label Text="No hay especímenes para esta expedición."
+                           HorizontalOptions="Center"
+                           Margin="0,10" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Especimen">
+                        <VerticalStackLayout Padding="8" Spacing="2">
+                            <Label Text="{Binding NombreComun}"
+                                   FontAttributes="Bold"
+                                   FontSize="16" />
+                            <Label Text="{Binding NombreCientifico}"
+                                   FontSize="13" />
+                            <HorizontalStackLayout Spacing="12">
+                                <Label Text="{Binding Id, StringFormat='Id: {0}'}" FontSize="12" />
+                                <Label Text="{Binding FamiliaBotanica, StringFormat='Familia: {0}'}" FontSize="12" />
+                                <Label Text="{Binding Altitud, StringFormat='Altitud: {0}m'}" FontSize="12" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button x:Name="cmdNuevoEspecimen"
+                    Text="Nuevo Espécimen"
+                    HorizontalOptions="Center"
+                    Margin="0,10,0,0"
+                    Clicked="cmdNuevoEspecimen_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

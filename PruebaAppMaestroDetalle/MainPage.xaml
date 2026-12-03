@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:PruebaAppMaestroDetalle.Models"
+             x:Class="PruebaAppMaestroDetalle.MainPage"
+             Title="Especímenes (Detalle)">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="10"
+                             MaximumWidthRequest="460"
+                             MinimumWidthRequest="300"
+                             HorizontalOptions="Center">
+
+            <Label x:Name="lblTitulo"
+                   Text="Registro de Especímenes"
+                   SemanticProperties.HeadingLevel="Level1"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,0,0,8" />
+
+            <Label x:Name="lblId" Text="ID" />
+            <Entry x:Name="txtId"
+                   Keyboard="Numeric" />
+
+            <Label Text="Expedición" />
+            <Picker x:Name="ExpedicionPicker"
+                    ItemDisplayBinding="{Binding TituloRuta}" />
+
+            <Label Text="Nombre Común" />
+            <Entry x:Name="txtNombreComun" />
+
+            <Label Text="Nombre Científico" />
+            <Entry x:Name="txtNombreCientifico" />
+
+            <Label Text="Familia Botánica" />
+            <Entry x:Name="txtFamilia" />
+
+            <Label Text="Altitud" />
+            <Entry x:Name="txtAltitud"
+                   Keyboard="Numeric" />
+
+            <Label Text="Estado" />
+            <Entry x:Name="txtEstado" />
+
+            <Label Text="Descripción" />
+            <Entry x:Name="txtDescripcion" />
+
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto,Auto"
+                  ColumnSpacing="10"
+                  RowSpacing="10"
+                  Margin="0,8,0,0">
+
+                <Button x:Name="cmdCrear"
+                        Grid.Row="0" Grid.Column="0"
+                        Text="Insertar Espécimen"
+                        Clicked="cmdCrear_Clicked" />
+
+                <Button x:Name="cmdLeer"
+                        Grid.Row="0" Grid.Column="1"
+                        Text="Leer Espécimen"
+                        Clicked="cmdLeer_Clicked" />
+
+                <Button x:Name="cmdActualizar"
+                        Grid.Row="1" Grid.Column="0"
+                        Text="Actualizar"
+                        Clicked="cmdActualizar_Clicked" />
+
+                <Button x:Name="cmdBorrar"
+                        Grid.Row="1" Grid.Column="1"
+                        Text="Borrar"
+                        Clicked="cmdBorrar_Clicked" />
+
+                <Button x:Name="cmdVolver"
+                        Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                        Text="Cancelar"
+                        Clicked="cmdVolver_Clicked" />
+            </Grid>
+
+            <Label x:Name="lblResultados"
+                   Text="Especímenes registrados (toca uno para cargarlo):"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,12,0,0" />
+
+            <CollectionView x:Name="ListaEspecimenes"
+                            SelectionMode="Single"
+                            SelectionChanged="ListaEspecimenes_SelectionChanged"
+                            HeightRequest="200">
+                <CollectionView.EmptyView>
+                    <Label Text="No hay especímenes registrados todavía."
+                           HorizontalOptions="Center"
+                           Margin="0,10" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Especimen">
+                        <VerticalStackLayout Padding="8" Spacing="2">
+                            <Label Text="{Binding NombreComun}"
+                                   FontAttributes="Bold"
+                                   FontSize="16" />
+                            <Label Text="{Binding NombreCientifico}"
+                                   FontSize="13" />
+                            <HorizontalStackLayout Spacing="12">
+                                <Label Text="{Binding Id, StringFormat='Id: {0}'}" FontSize="12" />
+                                <Label Text="{Binding FamiliaBotanica, StringFormat='Familia: {0}'}" FontSize="12" />
+                                <Label Text="{Binding Altitud, StringFormat='Altitud: {0}m'}" FontSize="12" />
+                                <Label Text="{Binding ExpedicionId, StringFormat='ExpId: {0}'}" FontSize="12" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
